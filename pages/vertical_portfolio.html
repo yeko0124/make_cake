@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YEKO Designer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 네비게이션 */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b9d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b9d;
+        }
+
+        /* 섹션 기본 스타일 */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 2rem;
+            margin-top: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            text-align: center;
+            flex-direction: column;
+            padding-top: 8rem;
+        }
+
+        .hero-content {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: #333;
+            letter-spacing: -2px;
+        }
+
+        .hero .accent {
+            color: #ff6b9d;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: #666;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        /* 소개 섹션 */
+        .about {
+            background: #fff;
+            padding: 6rem 2rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 2rem;
+            color: #333;
+            font-weight: 300;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+
+        .about-visual {
+            text-align: center;
+        }
+
+        .about-card {
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid #eee;
+            transition: transform 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            color: #ff6b9d;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 작업 섹션 */
+        .work {
+            background: #fafafa;
+            padding: 6rem 2rem;
+        }
+
+        .work h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            color: #333;
+            font-weight: 300;
+        }
+
+        .work-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .work-item {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .work-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .work-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .work-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 400px;
+        }
+
+        .work-image {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: 300;
+        }
+
+        .work-text {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .work-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .work-text p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: #ff6b9d;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .work-link {
+            color: #ff6b9d;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .work-link:hover {
+            color: #e55a87;
+        }
+
+        /* 스킬 섹션 */
+        .skills {
+            background: #fff;
+            padding: 6rem 2rem;
+        }
+
+        .skills h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            color: #333;
+            font-weight: 300;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b9d;
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .skill-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* 연락처 섹션 */
+        .contact {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .contact h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* 애니메이션 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .nav-content {
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section {
+                padding: 4rem 1rem 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .work-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .work-item:nth-child(even) {
+                flex-direction: column;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo">YEKO</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <section id="home" class="section hero">
+        <div class="hero-content">
+            <div class="hero-image">Y</div>
+            <h1>YEKO <span class="accent">Designer</span></h1>
+            <p>Branding & Visual Design Specialist</p>
+        </div>
+    </section>
+
+    <!-- 소개 섹션 -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p>안녕하세요! 브랜딩과 시각 디자인을 전문으로 하는 <span class="highlight">YEKO</span>입니다.</p>
+                    <p>브랜드의 정체성을 시각적으로 표현하고, 사용자에게 감동을 주는 디자인을 만드는 것이 저의 목표입니다.</p>
+                    <p>각 프로젝트마다 클라이언트의 비전을 이해하고, 창의적이면서도 기능적인 솔루션을 제공합니다.</p>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card">
+                        <h3>3+ Years</h3>
+                        <p>브랜딩 & 디자인<br>경험</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 작업 섹션 -->
+    <section id="work" class="section work">
+        <div class="container">
+            <h2>Selected Works</h2>
+            <div class="work-grid">
+                <div class="work-item">
+                    <div class="work-content">
+                        <div class="work-image">NOA</div>
+                        <div class="work-text">
+                            <h3>NOA Branding</h3>
+                            <p>브랜드 아이덴티티 디자인과 캐릭터 개발을 통해 독특하고 기억에 남는 브랜드 경험을 창조했습니다.</p>
+                            <div class="work-tags">
+                                <span class="tag">Branding</span>
+                                <span class="tag">Character Design</span>
+                                <span class="tag">Visual Identity</span>
+                            </div>
+                            <a href="#" class="work-link">프로젝트 보기 →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="work-item">
+                    <div class="work-content">
+                        <div class="work-image">POSE</div>
+                        <div class="work-text">
+                            <h3>PausePose App</h3>
+                            <p>사용자 경험을 중시한 UX/UI 디자인으로 직관적이고 아름다운 모바일 애플리케이션을 제작했습니다.</p>
+                            <div class="work-tags">
+                                <span class="tag">UX/UI Design</span>
+                                <span class="tag">Product Design</span>
+                                <span class="tag">Mobile App</span>
+                            </div>
+                            <a href="#" class="work-link">프로젝트 보기 →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="work-item">
+                    <div class="work-content">
+                        <div class="work-image">FEE</div>
+                        <div class="work-text">
+                            <h3>FEE ZERO</h3>
+                            <p>모던하고 미니멀한 로고 디자인과 브랜딩을 통해 브랜드의 핵심 가치를 효과적으로 전달했습니다.</p>
+                            <div class="work-tags">
+                                <span class="tag">Logo Design</span>
+                                <span class="tag">Branding</span>
+                                <span class="tag">Visual Identity</span>
+                            </div>
+                            <a href="#" class="work-link">프로젝트 보기 →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 스킬 섹션 -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>Brand Identity</h3>
+                    <p>로고, 컬러팔레트, 타이포그래피를 통한 브랜드 아이덴티티 구축</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📱</div>
+                    <h3>UX/UI Design</h3>
+                    <p>사용자 중심의 인터페이스 디자인과 사용성 향상</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎭</div>
+                    <h3>Character Design</h3>
+                    <p>브랜드 마스코트와 캐릭터 개발 및 스토리텔링</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">💡</div>
+                    <h3>Creative Direction</h3>
+                    <p>프로젝트 전체의 크리에이티브 방향성 설정 및 관리</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2>Let's Work Together</h2>
+            <p>새로운 프로젝트나 협업 기회가 있으시면 언제든 연락주세요!</p>
+            <div class="contact-links">
+                <a href="mailto:yeko@email.com" class="contact-link">이메일</a>
+                <a href="https://yeko0124.myportfolio.com" class="contact-link">포트폴리오</a>
+                <a href="#" class="contact-link">인스타그램</a>
+                <a href="#" class="contact-link">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 스크롤 기반 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 애니메이션 대상 요소들
+        document.querySelectorAll('.work-item, .skill-card, .about-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+
+        // 네비게이션 스크롤 효과
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(250, 250, 250, 0.95)';
+            } else {
+                nav.style.background = 'rgba(250, 250, 250, 0.95)';
+            }
+        });
+
+        // 부드러운 스크롤 네비게이션
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

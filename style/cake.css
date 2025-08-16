@@ -1,0 +1,341 @@
+* { box-sizing: border-box; }
+
+:root {
+  --dock-h: 190px; 
+  --font-ui: 'Josefin Sans', 'Noto Sans KR', system-ui, -apple-system,
+             Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html, body {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height:100%; margin:0;
+}
+
+.bg-img { 
+  width:100%; height:100%; object-fit:cover; 
+  transition: opacity .25s ease; 
+}
+
+.game-container { position:relative; min-height:100vh; overflow:hidden; }
+.background { position:absolute; inset:0; z-index:0; }
+
+.finish_btn {
+  position: absolute;
+  top: 20px;
+  right: 10px;
+  padding: 10px 20px;
+  margin: 0;
+  color: #DA6895;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 1000;
+  /* width: 100px; */
+  text-align: center;
+  background-color: white;
+  opacity: 0.8;
+  border-radius: 20px;
+}
+
+.finish_btn:hover {
+  /* 글씨 'next' 추가 */ 
+  content: 'next';
+  font-size: 16px;
+  font-weight: bold;
+  transition: font-size 0.3s ease;
+
+}
+
+.cake-display{
+  position:absolute; left:0; right:0; top:0; bottom:var(--dock-h);
+  display:flex; align-items:flex-end; justify-content:center; z-index:1;
+}
+
+.cake.current-cake { position: relative; }
+
+
+.toolbar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  padding-bottom: 12px;
+}
+
+.tabs, .container {
+  width: 96%;  
+  box-sizing: border-box; 
+  color:#fff;    
+}
+
+.tabs {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  margin-left: -2px;
+  margin-right: -2px;   
+  margin-bottom: -4px;         
+}
+
+.tab {
+  flex: 1;
+  z-index: 1;
+  text-align: center;
+  padding: 8px 14px;
+  background:#e1b6c1;
+  border:2px solid #fff;     
+  border-bottom:none;        
+  border-radius:12px 12px 0 0;
+  font-weight:600;
+  font-size: 14px;  
+  cursor:pointer;
+}       
+
+.tab + .tab { margin-left:-2px; }
+
+.tab:hover {
+  font-size: 16px;  
+  font-weight: 800;
+}
+
+.tab.selected {
+  background:#DA6895;
+  z-index: 2;
+  font-size: 14px;  
+  font-weight: 800;
+  margin-bottom: -1px;
+}
+
+.container {
+  background:#e1b6c1;
+  z-index: 1;
+  height:100px;            
+  padding:12px 16px;
+  border:2px solid #fff;     
+  box-shadow:0 2px 4px rgba(0,0,0,.08); 
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.options {
+  width:100%;
+  display:none;             
+  align-items:center;
+  justify-content:space-around;
+  gap:20px;
+}
+
+.options.is-active { display: flex; }
+
+.plate-option, .layer-option, .color-option, .candle-option, .deco-option {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+
+/* 접시 */
+.plate {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2px;
+  width: 200px;               
+  height: 60px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  z-index: 3;
+}
+
+.plate-option {
+  width:120px;
+  height:80px;
+}
+
+.plate-option[data-plate="yellow"] { background-image:url('../assets/plates/plate-yellow.png'); }
+.plate-option[data-plate="blue"]   { background-image:url('../assets/plates/plate-blue.png'); }
+.plate-option[data-plate="orange"] { background-image:url('../assets/plates/plate-orange.png'); }
+
+.options>div:hover {
+  transform: scale(2);
+  transition: transform 0.2s ease;
+  transform: rotate(3deg);
+}
+
+.options > .candle-option:hover {
+    transform: rotate(8deg);
+}
+
+/* 레이어 옵션 */
+.layer-option {
+  width: 90px;
+  height: 60px;
+}
+
+.layer-option[data-layer="1"] { background-image: url('../assets/layers/1.png'); }
+.layer-option[data-layer="2"] { background-image: url('../assets/layers/2.png'); }
+.layer-option[data-layer="3"] { background-image: url('../assets/layers/3.png'); }
+
+.layers {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;      
+  width: 170px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 90px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center; 
+  opacity: 0;
+}
+
+/* 색상 옵션 */
+.color-option {
+  width: 80px;
+  height: 80px;
+}
+
+.color-option[data-flavor="vanilla"]    { background-image:url('../assets/cakes/cake-vanilla.png'); }
+.color-option[data-flavor="strawberry"] { background-image:url('../assets/cakes/cake-strawberry.png'); }
+.color-option[data-flavor="chocolate"]  { background-image:url('../assets/cakes/cake-chocolate.png'); }
+.color-option[data-flavor="matcha"]     { background-image:url('../assets/cakes/cake-matcha.png'); }
+
+/* 캔들 옵션 */
+.candle-option {
+  width: 60px;
+  height: 60px;
+}
+
+.candle-option[data-candle="1"] { background-image: url('../assets/candles/1.png'); }
+.candle-option[data-candle="2"] { background-image: url('../assets/candles/2.png'); }
+.candle-option[data-candle="3"] { background-image: url('../assets/candles/3.png'); }
+.candle-option[data-candle="4"] { background-image: url('../assets/candles/4.png'); }
+
+.candles{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 40px;        
+  width: 150px;
+  height: 100px;
+  display: flex;
+  justify-content: space-evenly;
+  opacity: 0;            
+  z-index: 600;          
+  pointer-events: none;  
+}
+
+.candle{
+  flex: 0 0 24px; 
+  width: 20px;
+  height: 70px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  opacity: 0;   
+  transition: opacity .2s ease, bottom .25s ease;
+}
+
+
+/* 데코레이션 옵션 */
+.deco-option {
+  width: 60px;
+  height: 60px;
+}
+.deco-option[data-deco="cherry"] { background-image: url('../assets/deco/cherry.png'); }
+.deco-option[data-deco="strawberry"] { background-image: url('../assets/deco/strawberry.png'); }
+.deco-option[data-deco="sprinkle"] { background-image: url('../assets/deco/sprinkle.png'); }
+.deco-option[data-deco="wedding"] { background-image: url('../assets/deco/wedding.png'); }
+
+/* 데코 컨테이너 */
+.decos{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% - 4px);   /* 부모의 윗변에 딱 붙임(±로 미세조정) */
+  width: 170px;
+  height: 110px;
+  opacity: 0;                 /* 하나라도 켜지면 JS에서 1로 */
+  pointer-events: none;
+  z-index: 800;
+}
+
+.decos .wedding,
+.decos .sprinkle,
+.decos .strawberry {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  opacity: 0;  
+}
+
+.decos .wedding  { width: 60px;  height: 60px; bottom: -35px; }
+.decos .sprinkle { width: 140px; height: 60px; bottom: -32px; }
+.decos .strawberry { width: 80px; height: 50px; bottom: -30px; z-index: inherit;}
+
+.cherry {
+  position: absolute;
+  bottom: -30px; left: 0; right: 0;
+  margin: 0 auto;
+  width: 90%;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  opacity: 0;
+}
+
+.strawberry {
+  position: absolute;
+  bottom: -30px; left: 0; right: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  opacity: 0;
+}
+
+.cherry > div {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+}
+
+.cherry > div {
+  width: 50px; height: 50px;
+}
+
+@keyframes drop-in {
+  0%   { transform: translate(-50%, -60vh) scale(1.04); opacity: 0; }
+  100% { transform: translate(-50%, 0px) scale(1.00); opacity: 1; }
+}
+
+.is-dropping {
+  animation: drop-in 700ms cubic-bezier(.22,1.1,.32,1) both;
+  will-change: transform, opacity;
+  opacity: 1; 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-dropping { animation: none; }
+}

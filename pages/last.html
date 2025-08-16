@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style/last.css" />
+</head>
+<body>
+  <audio id="bgMusic" src="./assets/music/02.mp3" autoplay loop></audio>
+
+  <div class="capture-btn"></div>
+  <div class="reset-btn"></div>
+
+  <div class="game-container">
+    <div class="background">
+      <img src="../assets/background/4.png" alt="Background" class="bg-img">
+    </div>
+    <div class="ending"></div>
+    <div class="cake-display">
+      <div class="cake-shadow"></div>
+
+      <div class="cake current-cake">
+        <div class="plate"></div>
+        <div class="layers">
+          <div class="layer layer-1">
+            <div class="candles">
+              <div class="candle left"></div>
+              <div class="candle center"></div>
+              <div class="candle right"></div>
+            </div>
+
+            <div class="decos">
+              <div class="deco cherry">
+                <div class="cherry-left"></div>
+                <div class="cherry-center"></div>
+                <div class="cherry-right"></div>
+              </div>
+              <div class="deco strawberry"></div>
+              <div class="deco sprinkle"></div>
+              <div class="deco wedding"></div>
+            </div>
+          </div>
+          <div class="layer layer-2"></div>
+          <div class="layer layer-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/last.js"></script>
+</body>
+</html>

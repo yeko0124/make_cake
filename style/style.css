@@ -1,0 +1,392 @@
+body {
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  background-color: #fff9f9;
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+div > button {
+  padding: 10px 20px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffd6e0;
+}
+
+button:hover {
+  background-color: #ffb3c6;
+}
+
+span > button {
+  padding: 5px 10px;
+  display: inline-block;
+  font-size: 16px;
+  border-color: transparent;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+span > button:hover {
+  background-color: #1a1718;
+  color: #fff;
+}
+
+/* 맨 아래에 추가 */
+.cake-stand::before {
+    background: var(--stand-color, #fff59d);
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Josefin Sans', Arial, sans-serif;
+  background: url('../assets/cake/default_bg.png') no-repeat center center;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.date {
+    font-size: 18px;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.title {
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.make-cakes {
+    font-size: 60px;
+    font-weight: bold;
+    color: #ffd54f;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.game-container {
+    background: linear-gradient(to bottom, #e91e63 50%, #4caf50 50%);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+}
+
+.game-container::before {
+    content: '';
+    position: absolute;
+    bottom: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #2e7d32;
+}
+
+.grid-pattern {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background-image: 
+        linear-gradient(rgba(46, 125, 50, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46, 125, 50, 0.3) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+.cake-display {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 50px;
+    margin-bottom: 40px;
+    min-height: 300px;
+    position: relative;
+    z-index: 2;
+}
+
+.cake {
+    position: relative;
+    transform-origin: bottom center;
+    transition: transform 0.3s ease;
+}
+
+.cake:hover {
+    transform: scale(1.05);
+}
+
+.cake-stand {
+    width: 120px;
+    height: 45px;
+    background-image: url('../assets/plates/plate-yellow.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.cake-base {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 60px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.cake-layer {
+    width: 100%;
+    height: 30px;
+    background-image: url('../assets/cakes/cake-vanilla.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-bottom: 5px;
+}
+
+.frosting {
+    position: absolute;
+    top: -10px;
+    left: -5px;
+    right: -5px;
+    height: 20px;
+    background-image: url('../assets/frosting/frosting-white.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.candle {
+    position: absolute;
+    width: 20px;
+    height: 40px;
+    background-image: url('../assets/candles/candle.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    top: -50px;
+}
+
+.flame {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 20px;
+    background-image: url('../assets/candles/flame.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: flicker 1s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-1deg); }
+    100% { transform: translateX(-50%) scale(1.1) rotate(1deg); }
+}
+
+.topping {
+    position: absolute;
+    width: 20px;
+    height: 25px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    top: -20px;
+}
+
+.strawberry {
+    background-image: url('../assets/toppings/strawberry.png');
+}
+
+.cherry {
+    background-image: url('../assets/toppings/cherry.png');
+    width: 16px;
+    height: 20px;
+}
+
+.controls {
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 3;
+}
+
+.control-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px 16px;
+    background-image: url('../assets/buttons/tab-normal.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.tab.active {
+    background-image: url('../assets/buttons/tab-active.png');
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.tab:hover:not(.active) {
+    background-image: url('../assets/buttons/tab-hover.png');
+}
+
+.control-panel {
+    display: none;
+}
+
+.control-panel.active {
+    display: block;
+}
+
+.options {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+.color-option {
+    width: 120px;
+    height: 80px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.color-option[data-color="vanilla"] {
+    background-image: url('../assets/cakes/cake-vanilla.png');
+}
+
+.color-option[data-color="chocolate"] {
+    background-image: url('../assets/cakes/cake-chocolate.png');
+}
+
+.color-option[data-color="strawberry"] {
+    background-image: url('../assets/cakes/cake-strawberry.png');
+}
+
+.color-option[data-color="matcha"] {
+    background-image: url('../assets/cakes/cake-matcha.png');
+}
+
+.candle-option, .deco-option {
+    font-size: 28px;
+    font-weight: bold;
+    color: #666;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.story-option {
+    font-size: 24px;
+    font-weight: bold;
+    color: #666;
+    background: linear-gradient(135deg, #f8bbd9 0%, #e91e63 100%);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.reset-btn {
+    background-image: url('../assets/buttons/reset-normal.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.reset-btn:hover {
+    background-image: url('../assets/buttons/reset-hover.png');
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.current-cake {
+    position: relative;
+}
+
+.success-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.success-message.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.success-message h2 {
+    color: #e91e63;
+    margin-bottom: 10px;
+}
+

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>축하 메시지 작성</title>
+  <link rel="stylesheet" href="../style/style.css">
+</head>
+<body>
+  <h2>💌 엄마아빠에게 보내는 메시지</h2>
+
+  <textarea id="messageInput" placeholder="메시지를 입력하세요..."></textarea>
+
+  <span>
+    <button id="nextBtn">다음 ➡️</button>
+  </span>
+
+  <script>
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const message = document.getElementById('messageInput').value;
+      localStorage.setItem('weddingMessage', message); // 메시지를 저장
+      window.electronAPI.openPage('result');
+    });
+  </script>
+</body>
+</html>

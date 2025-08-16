@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>결과 페이지</title>
+  <link rel="stylesheet" href="../style/style.css" />
+</head>
+<body>
+  <h2>🎉</h2>
+
+  <!-- 케이크 이미지 보여줄 곳 -->
+  <div id="cakeDisplay">
+    <img id="resultCake" src="" alt="선택한 케이크" width="300" />
+  </div>
+
+  <!-- 메시지 보여줄 곳 -->
+  <div id="messageDisplay" style="white-space: pre-wrap; border: 1px solid #ccc; padding: 1em; margin: 1em 0; min-height: 100px;">
+  </div>
+
+  <span>
+    <button id="backBtn">뒤로 가기</button>
+  </span>
+
+  <script>
+    // localStorage에서 값 가져오기
+    const message = localStorage.getItem('weddingMessage') || "아직 메시지가 없습니다.";
+    const selectedCakeShape = localStorage.getItem('selectedCakeShape') || 'heart';
+
+    // 케이크 이미지 경로 설정
+    const cakeImg = document.getElementById('resultCake');
+    cakeImg.src = `../assets/cake/${selectedCakeShape}.png`;
+
+    // 메시지 표시
+    document.getElementById('messageDisplay').textContent = message;
+
+    // 뒤로가기 버튼
+    document.getElementById('backBtn').addEventListener('click', () => {
+      window.electronAPI.openPage('message');
+    });
+  </script>
+</body>
+</html>
+

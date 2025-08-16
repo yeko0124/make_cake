@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style/cake.css" />
+</head>
+<body>
+  <audio id="bgMusic" src="./assets/music/02.mp3" autoplay loop></audio>
+
+  <div class="game-container">
+    <div class="background">
+      <img src="../assets/background/4.png" alt="Background" class="bg-img">
+    </div>
+    <div class="finish_btn">></div>
+
+    <div class="cake-display">
+      <div class="cake current-cake">
+        <div class="plate"></div>
+        <div class="layers">
+          <div class="layer layer-1">
+            <div class="candles">
+              <div class="candle left"></div>
+              <div class="candle center"></div>
+              <div class="candle right"></div>
+            </div>
+
+            <div class="decos">
+              <div class="deco cherry">
+                <div class="cherry-left"></div>
+                <div class="cherry-center"></div>
+                <div class="cherry-right"></div>
+              </div>
+              <div class="deco strawberry"></div>
+              <div class="deco sprinkle"></div>
+              <div class="deco wedding"></div>
+            </div>
+          </div>
+          <div class="layer layer-2"></div>
+          <div class="layer layer-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <div class="tab selected" data-tab="plates">PLATES</div>
+        <div class="tab" data-tab="layers">LAYERS</div>
+        <div class="tab" data-tab="flavors">FLAVORS</div>
+        <div class="tab" data-tab="candles">CANDLES</div>
+        <div class="tab" data-tab="deco">DECO</div>
+      </div>
+
+      <div class="container">
+        <div class="options is-active" data-tab="plates">
+          <div class="plate-option" data-plate="yellow"></div>
+          <div class="plate-option" data-plate="blue"></div>
+          <div class="plate-option" data-plate="orange"></div>
+        </div>
+
+        <div class="options" data-tab="flavors">
+          <div class="color-option" data-flavor="vanilla"></div>
+          <div class="color-option" data-flavor="strawberry"></div>
+          <div class="color-option" data-flavor="chocolate"></div>
+          <div class="color-option" data-flavor="matcha"></div>
+        </div>
+
+        <div class="options" data-tab="layers">
+          <div class="layer-option" data-layer="1"></div>
+          <div class="layer-option" data-layer="2"></div>
+          <div class="layer-option" data-layer="3"></div>
+        </div>
+
+        <div class="options" data-tab="candles">
+          <div class="candle-option" data-candle="1"></div>
+          <div class="candle-option" data-candle="2"></div>
+          <div class="candle-option" data-candle="3"></div>
+          <div class="candle-option" data-candle="4"></div>
+        </div>
+
+        <div class="options" data-tab="deco">
+          <div class="deco-option" data-deco="cherry"></div>
+          <div class="deco-option" data-deco="strawberry"></div>
+          <div class="deco-option" data-deco="sprinkle"></div>
+          <div class="deco-option" data-deco="wedding"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/cake.js"></script>
+</body>
+</html>

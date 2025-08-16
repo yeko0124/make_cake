@@ -1,0 +1,260 @@
+
+* { box-sizing: border-box; }
+
+:root {
+  --dock-h: 190px; 
+  --font-ui: 'Josefin Sans', 'Noto Sans KR', system-ui, -apple-system,
+             Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html, body {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height:100%; margin:0;
+}
+
+.bg-img { 
+  width:100%; height:100%; object-fit:cover; 
+  transition: opacity .25s ease; 
+}
+
+.game-container { position:relative; min-height:100vh; overflow:hidden; }
+.background { position:absolute; inset:0; z-index:0; }
+
+.capture-btn {
+  /* 우측 상단 */
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 25px;
+  background-image: url('../assets/cake/camera.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.reset-btn {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  width: 30px;
+  height: 28px;
+  background-image: url('../assets/cake/reset.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.capture-btn:hover {
+  transform: rotate(10deg) scale(1.5);
+  transition: transform 0.3s ease;
+}
+
+.reset-btn:hover {
+  transform: rotate(360deg) scale(1.5);
+  transition: transform 0.3s ease;
+}
+
+.cake-display{
+  position:absolute; left:0; right:0; top:0; bottom:var(--dock-h);
+  display:flex; align-items:flex-end; justify-content:center; z-index:1;
+}
+
+.ending {
+  position:relative;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 50px;
+  width: 250px;
+  height: 96px;
+  background-image: url('../assets/cake/last_title.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.cake-shadow {
+  position: absolute;
+  left: 55%;
+  transform: translateX(-50%);
+  bottom: -190px;
+  width: 35%;
+  height: 20%;
+  background-image: url('../assets/cake/shadow.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 50%;
+  transition: opacity 0.3s ease;
+  filter: brightness(0.5);
+  mix-blend-mode: multiply;
+  z-index: -1; 
+}
+
+.cake.current-cake { position: relative; }
+
+.container {
+  width: 96%;  
+  box-sizing: border-box; 
+  color:#fff;
+  background:#e1b6c1;
+  z-index: 1;
+  height:100px;            
+  padding:12px 16px;
+  border:2px solid #fff;     
+  box-shadow:0 2px 4px rgba(0,0,0,.08); 
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* 접시 */
+.plate {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2px;
+  width: 200px;               
+  height: 60px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  z-index: 3;
+}
+
+.layers {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;      
+  width: 170px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 90px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center; 
+  opacity: 0;
+}
+
+.candles{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 40px;        
+  width: 150px;
+  height: 100px;
+  display: flex;
+  justify-content: space-evenly;
+  opacity: 0;            
+  z-index: 600;          
+  pointer-events: none;  
+}
+
+.candle{
+  flex: 0 0 24px; 
+  width: 20px;
+  height: 70px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  opacity: 0;   
+  transition: opacity .2s ease, bottom .25s ease;
+}
+
+/* 데코 컨테이너 */
+.decos{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% - 4px);   /* 부모의 윗변에 딱 붙임(±로 미세조정) */
+  width: 170px;
+  height: 110px;
+  opacity: 0;                 /* 하나라도 켜지면 JS에서 1로 */
+  pointer-events: none;
+  z-index: 800;
+}
+
+.decos .wedding,
+.decos .sprinkle,
+.decos .strawberry {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  opacity: 0;  
+}
+
+.decos .wedding  { width: 60px;  height: 60px; bottom: -35px; }
+.decos .sprinkle { width: 140px; height: 60px; bottom: -32px; }
+.decos .strawberry { width: 80px; height: 50px; bottom: -30px; z-index: inherit;}
+
+.cherry {
+  position: absolute;
+  bottom: -30px; left: 0; right: 0;
+  margin: 0 auto;
+  width: 90%;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  opacity: 0;
+}
+
+.strawberry {
+  position: absolute;
+  bottom: -30px; left: 0; right: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  opacity: 0;
+}
+
+.cherry > div {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+}
+
+.cherry > div {
+  width: 50px; height: 50px;
+}
+
+@keyframes drop-in {
+  0%   { transform: translate(-50%, -60vh) scale(1.04); opacity: 0; }
+  100% { transform: translate(-50%, 0px) scale(1.00); opacity: 1; }
+}
+
+.is-dropping {
+  animation: drop-in 700ms cubic-bezier(.22,1.1,.32,1) both;
+  will-change: transform, opacity;
+  opacity: 1; 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-dropping { animation: none; }
+}
+
+/* 케이크 전체를 아래로 140px 이동 (원하는 값으로 조정) */
+.cake-enter-down {
+  animation: cakeEnterDown .7s cubic-bezier(.22,1.1,.32,1) forwards;
+  will-change: transform;
+}
+@keyframes cakeEnterDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(140px); } /* 이동 거리 조정 */
+}
